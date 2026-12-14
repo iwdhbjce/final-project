@@ -1,0 +1,51 @@
+name: 每日复核岗位链接并发布网页
+
+on:
+  schedule:
+    - cron: '0 23 * * *'   # 每天 UTC 23:00 = 北京时间早 7 点
+  workflow_dispatch:        # 手动触发：GitHub 页面上点 "Run workflow" 按钮
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+
+jobs:
+  refresh-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 取出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 复核全部岗位链接并重建网页
+        run: |
+          python refresh.py
+          # 复核会更新 jobs.db 并重建 index.html；探不到的站点标「暂不可达」，不删数据
+
+      - name: 复核结果提交回主分支（保留每日历史）
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add jobs.db
+          git commit -m "每日复核 $(date -u +%F) [skip ci]" || echo "今日无变更"
+          git push
+
+      - name: 准备网页目录
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+
+      - name: 部署到 GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./_site
+          commit_message: '每日复核发布 [skip ci]'
