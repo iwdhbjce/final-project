@@ -1,34 +1,58 @@
 #!/usr/bin/env python3
 """兼容旧式 TLS 重协商的网页抓取工具（金融企业老网关）"""
-import socket, ssl, sys, gzip, zlib
+import socket, ssl, sys, gzip
+from urllib.parse import urljoin, urlsplit
 
 def fetch(url, timeout=15, max_redirect=5):
-    host, path = parse(url)
-    for _ in range(max_redirect):
+    current = url
+    for _ in range(max_redirect + 1):
+        host, path = parse(current)
         code, headers, body = _get(host, path, timeout)
         if code in (301, 302, 303, 307, 308):
             loc = headers.get('location', '')
-            if loc.startswith('http'):
-                host, path = parse(loc)
-            elif loc.startswith('/'):
-                path = loc
-            else:
+            if not loc:
                 return code, body
+            current = urljoin(current, loc)
             continue
         return code, body
-    return code, body
+    raise RuntimeError(f"重定向超过上限（{max_redirect}）：{url}")
 
 def parse(url):
-    url = url.replace('https://', '').replace('http://', '')
-    host = url.split('/')[0]
-    path = '/' + url[len(host):] if '/' in url else '/'
+    parts = urlsplit(url)
+    if parts.scheme.lower() != 'https' or not parts.hostname:
+        raise ValueError(f"仅支持有效的 HTTPS URL：{url}")
+    host = parts.hostname
+    if parts.port not in (None, 443):
+        raise ValueError(f"不支持 HTTPS 非标准端口：{url}")
+    path = (parts.path or '/') + (('?' + parts.query) if parts.query else '')
     return host, path
+
+def _dechunk(raw):
+    out = bytearray()
+    while raw:
+        end = raw.find(b'\r\n')
+        if end < 0:
+            raise ValueError('Malformed chunked response')
+        size_line = raw[:end].split(b';', 1)[0].strip()
+        try:
+            size = int(size_line, 16)
+        except ValueError as exc:
+            raise ValueError('Malformed chunk size') from exc
+        raw = raw[end + 2:]
+        if size == 0:
+            return bytes(out)
+        if len(raw) < size + 2 or raw[size:size + 2] != b'\r\n':
+            raise ValueError('Truncated chunked response')
+        out.extend(raw[:size])
+        raw = raw[size + 2:]
+    raise ValueError('Missing chunk terminator')
 
 def _get(host, path, timeout):
     ctx = ssl.create_default_context()
     ctx.options |= 0x4  # SSL_OP_LEGACY_SERVER_CONNECT
-    ctx.check_hostname = False
-    ctx.verify_mode = ssl.CERT_NONE
+    # Keep the legacy renegotiation compatibility option, but still validate
+    # the certificate and hostname. A compatibility fetch must not silently
+    # turn TLS into an unauthenticated connection.
     ctx.set_ciphers('DEFAULT@SECLEVEL=1')
     s = socket.create_connection((host, 443), timeout=timeout)
     ss = ctx.wrap_socket(s, server_hostname=host)
@@ -37,8 +61,9 @@ def _get(host, path, timeout):
     while True:
         try:
             chunk = ss.recv(65536)
-        except Exception:
-            break
+        except socket.timeout:
+            ss.close()
+            raise
         if not chunk: break
         raw += chunk
     ss.close()
@@ -50,9 +75,10 @@ def _get(host, path, timeout):
         if ':' in l:
             k, v = l.split(':', 1)
             headers[k.strip().lower()] = v.strip()
-    if 'gzip' in headers.get('content-encoding', ''):
-        try: body = gzip.decompress(body)
-        except Exception: pass
+    if 'chunked' in headers.get('transfer-encoding', '').lower():
+        body = _dechunk(body)
+    if 'gzip' in headers.get('content-encoding', '').lower():
+        body = gzip.decompress(body)
     return code, headers, body.decode('utf-8', errors='replace')
 
 if __name__ == '__main__':
