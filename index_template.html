@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>经管实习直投雷达 EconIntern Radar</title>
+<style>
+:root{
+  --brand1:#3f4c5f;--brand2:#5b6b7d;--accent:#6b7a8c;
+  --gold:#b08d57;--gold-l:#c9a86a;
+  --red:#b0483e;--orange:#b07d4a;--gray:#8a8f98;--green:#5e8f77;--blue:#46566b;
+  --bg:#f6f5f2;--card:#ffffff;--line:#e7e5e0;--ink:#2b2f36;--sub:#7a7f87;--soft:#f0efec;
+  --shadow:0 1px 2px rgba(30,34,42,.04),0 2px 8px rgba(30,34,42,.04);
+  --shadow-lg:0 4px 12px rgba(30,34,42,.08),0 12px 32px rgba(30,34,42,.10);
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+body{font-family:-apple-system,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+
+/* ================= 页头：学术纸感渐变 + 雷达装饰 ================= */
+header{position:relative;overflow:hidden;color:#2b2f36;padding:30px 0 84px;
+  background:linear-gradient(165deg,#f7f6f2 0%,#eeece6 100%);border-bottom:1px solid #e0ddd6}
+/* 雷达同心圆（极淡墨青细线，不显眼） */
+header::before{content:"";position:absolute;right:-140px;top:-120px;width:520px;height:520px;border-radius:50%;
+  background:repeating-radial-gradient(circle at 50% 50%,rgba(107,122,140,.13) 0 1px,transparent 1px 64px)}
+header::after{content:"";position:absolute;right:-140px;top:-120px;width:520px;height:520px;border-radius:50%;
+  background:conic-gradient(from 0deg,rgba(176,141,87,.14) 0deg,rgba(176,141,87,0) 72deg,rgba(176,141,87,0) 360deg);
+  animation:sweep 5s linear infinite;opacity:.55;mix-blend-mode:multiply}
+@keyframes sweep{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){header::after{animation:none}}
+header .wrap{position:relative;z-index:2}
+h1{font-size:26px;letter-spacing:1.5px;font-weight:700;color:#2b2f36}
+h1 .radar-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gold);margin-right:4px;
+  box-shadow:0 0 0 0 rgba(176,141,87,.6);animation:ping 2.4s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(176,141,87,.5)}70%{box-shadow:0 0 0 12px rgba(176,141,87,0)}100%{box-shadow:0 0 0 0 rgba(176,141,87,0)}}
+.en{font-size:14px;font-weight:400;opacity:.55;letter-spacing:2.5px;color:#7a7f87}
+.sub{color:#5a5f67;font-size:13px;margin-top:6px;letter-spacing:.4px}
+.banner{background:rgba(255,255,255,.72);border:1px solid #e0ddd6;color:#5a5f67;border-radius:12px;
+  padding:12px 16px;font-size:13px;margin-top:16px;line-height:1.7}
+.banner b{font-weight:600;color:#2b2f36}
+.banner svg{vertical-align:-2px;margin-right:6px;opacity:.7}
+
+/* ================= 控制台（搜索）================= */
+.console{margin:-52px auto 0;position:relative;z-index:5}
+.search-wrap{position:relative;max-width:720px;margin:0 auto}
+.search-wrap svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);opacity:.45}
+#kw{width:100%;padding:15px 18px 15px 46px;border:1px solid var(--line);border-radius:999px;font-size:15px;
+  background:var(--card);color:var(--ink);box-shadow:var(--shadow-lg);outline:none;transition:border-color .2s,box-shadow .2s}
+#kw:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(107,122,140,.15),var(--shadow-lg)}
+#kw::placeholder{color:var(--sub)}
+
+/* ================= 指标条（前两块收小，第三块重点突出） ================= */
+.metrics{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:14px;margin:18px 0}
+.metric{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 16px;min-height:54px;
+  box-shadow:var(--shadow);position:relative;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center}
+.metric:hover{box-shadow:var(--shadow-lg)}
+.metric::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--brand1),var(--brand2))}
+.metric .num{font-size:20px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.metric .lbl{font-size:12px;color:var(--sub);margin-top:2px}
+.metric .extra{font-size:12px;color:var(--red);margin-top:2px;min-height:15px}
+/* 第三块：最临近截止（白底放大突出，金色顶线） */
+.metric.hl{flex-direction:column;justify-content:center;align-items:center;gap:2px;padding:14px 18px;min-height:86px}
+.metric.hl::before{background:linear-gradient(90deg,var(--gold),var(--gold-l))}
+.metric.hl .num{font-size:25px;font-weight:800}
+.metric.hl .lbl{font-size:11.5px}
+.metric.hl .extra{color:var(--red)}
+@media(max-width:760px){.metrics{grid-template-columns:1fr}}
+
+/* ================= 主体布局 ================= */
+.main{display:grid;grid-template-columns:262px 1fr;gap:18px;align-items:start}
+@media(max-width:760px){.main{grid-template-columns:1fr}
+  /* 移动端：多选标签改为单行横向滑动（可滑动） */
+  .chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex-shrink:0}
+  aside{position:static;max-height:none;overflow:visible}}
+
+/* ---- 侧栏 ---- */
+aside{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;
+  position:sticky;top:14px;box-shadow:var(--shadow);
+  max-height:calc(100vh - 28px);overflow-y:auto;scrollbar-width:thin}
+aside::-webkit-scrollbar{width:5px}
+aside::-webkit-scrollbar-thumb{background:#d5d2cb;border-radius:4px}
+aside h3{font-size:12px;margin-bottom:12px;color:var(--sub);font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.fgroup{margin-bottom:18px}
+.fgroup label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;font-size:14px;
+  background:var(--card);color:var(--ink);transition:border-color .2s;outline:none}
+select:focus{border-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12px;cursor:pointer;user-select:none;
+  background:var(--card);color:var(--sub);transition:all .18s;font-weight:500}
+.chip:hover{border-color:var(--accent);color:var(--ink)}
+.chip.on{background:linear-gradient(135deg,var(--brand1),var(--brand2));color:#fff;border-color:transparent;
+  box-shadow:0 3px 10px rgba(63,76,95,.30)}
+.radio{display:flex;flex-direction:column;gap:5px;font-size:13px}
+.radio label{display:flex;align-items:center;gap:7px;cursor:pointer;padding:2px 0;color:var(--sub)}
+.radio input{accent-color:var(--accent);width:15px;height:15px;cursor:pointer}
+.radio label:hover{color:var(--ink)}
+.reset{width:100%;padding:9px;border:1px dashed var(--gray);border-radius:10px;background:transparent;color:var(--sub);
+  cursor:pointer;font-size:13px;margin-top:2px;transition:all .2s}
+.reset:hover{color:var(--ink);border-color:var(--ink)}
+
+/* ---- 列表 ---- */
+.result-count{font-size:13px;color:var(--sub);margin:14px 2px 12px;letter-spacing:.3px}
+#list{display:flex;flex-direction:column;gap:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;
+  transition:box-shadow .18s,border-color .18s;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.card:hover{box-shadow:var(--shadow-lg)}
+.card.top{border-left:4px solid var(--red)}
+.card.warn{border-left:4px solid var(--orange)}
+.card.steady{border-left:4px solid var(--green)}
+.card.expired{opacity:.62;filter:saturate(.5)}
+.chead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.ctitle{font-size:16.5px;font-weight:700;letter-spacing:.2px}
+.ctitle .co{color:var(--blue)}
+.ccompany{font-size:13px;color:var(--sub);margin-top:5px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.badge{border-radius:6px;padding:1.5px 9px;font-size:11px;font-weight:600;white-space:nowrap}
+.tbadge{border-radius:6px;padding:1.5px 9px;font-size:11px;font-weight:600;color:#fff;white-space:nowrap}
+/* 类别徽章：莫兰迪浅底深字 pill */
+:root .b-券商{background:#e5e7ec;color:#4a5568}:root .b-事务所{background:#dfe9e5;color:#41665a}
+:root .b-咨询{background:#e8e2ec;color:#5a4a68}:root .b-快消{background:#efe3e6;color:#7a4652}
+:root .b-银行{background:#dfe7ea;color:#3e5560}:root .b-资管{background:#eee6d5;color:#6e5b36}
+:root .b-互联网{background:#e3ece5;color:#44604e}:root .b-国企{background:#ece0da;color:#6e4038}
+:root .b-保险{background:#e9e3ee;color:#5c4a6c}:root .b-制造业{background:#e4e6e9;color:#3f4a56}
+:root .b-物流{background:#eee3d5;color:#6d5136}:root .b-地产{background:#ece2dc;color:#6c4f40}
+:root .b-人力服务{background:#e6e9e5;color:#4c5a50}
+.t-寒假实习{background:linear-gradient(135deg,#3f4c5f,#5b6b7d)}
+.t-暑期实习{background:linear-gradient(135deg,#9c6b46,#b08d57)}
+.t-日常实习{background:linear-gradient(135deg,#4e7a63,#5e8f77)}
+.t-校招{background:linear-gradient(135deg,#5a4a68,#6e5b7d)}
+.trow{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:10px}
+.tag{background:var(--soft);color:var(--accent);border-radius:6px;padding:2px 9px;font-size:12px;font-weight:500}
+.loc{font-size:13px;color:#4a5058;letter-spacing:.3px}
+.dl{font-size:12px;font-weight:600;border-radius:8px;padding:3px 10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dl.red{background:#f2e3e1;color:#a4433a;animation:breath 2.2s ease-in-out infinite}
+.dl.orange{background:#f2e9dd;color:#a06c3f}
+.dl.gray{background:var(--soft);color:var(--gray)}
+.dl.long{background:#e3ece7;color:#4e7a63}
+.dl.green{background:#e3ece7;color:#4e7a63}
+@keyframes breath{0%,100%{box-shadow:0 0 0 0 rgba(176,72,62,.30)}50%{box-shadow:0 0 0 6px rgba(176,72,62,0)}}
+@media(prefers-reduced-motion:reduce){.dl.red{animation:none}}
+/* 截止倒计时进度条 */
+.dlbar{height:4px;border-radius:2px;background:var(--soft);margin-top:12px;overflow:hidden}
+.dlbar i{display:block;height:100%;border-radius:2px;transition:width .5s ease}
+.creq{font-size:13.5px;color:#4a5058;margin-top:10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  overflow:hidden;cursor:pointer;transition:color .2s;line-height:1.75;width:100%;padding:0;border:0;background:transparent;text-align:left;font-family:inherit}
+.creq:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.creq:hover{color:var(--ink)}
+.creq.open{-webkit-line-clamp:unset}
+.cfoot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px;flex-wrap:wrap}
+/* ===== 我的投递状态 ===== */
+.markbtns{display:flex;gap:6px}
+.markbtn{border:1px solid var(--line);border-radius:8px;padding:4px 11px;font-size:12px;cursor:pointer;
+  background:var(--card);color:var(--sub);font-weight:500;transition:all .18s;user-select:none}
+.markbtn:hover{border-color:var(--accent);color:var(--ink)}
+.markbtn.todo.on{background:linear-gradient(135deg,#b05f3f,#cd8a55);color:#fff;border-color:transparent;
+  box-shadow:0 3px 10px rgba(176,95,63,.35)}
+.markbtn.done.on{background:linear-gradient(135deg,#4e7a63,#5e8f77);color:#fff;border-color:transparent;
+  box-shadow:0 3px 10px rgba(78,122,99,.30)}
+.card.todo{border-color:rgba(107,122,140,.45)}
+.card.done{opacity:.75}
+.donemark{background:#e3ece7;color:#4e7a63;border-radius:6px;padding:1.5px 9px;font-size:11px;font-weight:600;white-space:nowrap}
+.mystat{background:linear-gradient(135deg,rgba(63,76,95,.06),rgba(107,122,140,.06));border:1px solid var(--line);
+  border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--sub);line-height:2;margin-bottom:16px}
+.mystat b{color:var(--ink);font-variant-numeric:tabular-nums}
+.mystat .todo-n{color:var(--blue);font-weight:700}
+.mystat .done-n{color:var(--green);font-weight:700}
+.tools{display:flex;gap:8px;margin-top:4px}
+.toolbtn{flex:1;border:1px dashed var(--gray);border-radius:10px;padding:8px 4px;background:transparent;color:var(--sub);
+  cursor:pointer;font-size:12px;transition:all .2s;font-family:inherit}
+.toolbtn:hover{color:var(--ink);border-color:var(--ink)}
+.src{font-size:11.5px;color:#5a5f67}
+.src a{color:var(--sub);text-decoration:underline;text-underline-offset:2px}
+.src a:hover{color:var(--accent)}
+.check-note{margin-top:9px;font-size:12px;color:var(--sub)}
+.check-note summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px}
+.check-note summary::-webkit-details-marker{display:none}
+.check-note summary::before{content:"↗";font-size:13px;color:var(--accent)}
+.check-note .check-body{margin:6px 0 0;padding:8px 10px;background:var(--soft);border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.go{background:linear-gradient(135deg,var(--brand1),var(--brand2));color:#fff;border-radius:10px;padding:8px 18px;
+  font-size:13px;font-weight:600;text-decoration:none;display:inline-block;letter-spacing:.5px;
+  transition:transform .18s,box-shadow .18s;box-shadow:0 3px 10px rgba(63,76,95,.28)}
+.go:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(63,76,95,.42)}
+.go-disabled{display:inline-block;background:#e9e8e5;color:#656a72;border-radius:10px;padding:8px 18px;font-size:13px;font-weight:600;letter-spacing:.2px;cursor:not-allowed}
+
+/* ---- 空态 ---- */
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);padding:52px 18px;
+  text-align:center;color:var(--sub);font-size:14px;line-height:2.1}
+.empty .big{display:block;margin:0 auto 10px;width:54px;height:54px;border-radius:50%;opacity:.7;
+  background:repeating-radial-gradient(circle at 50% 50%,rgba(63,76,95,.25) 0 2px,transparent 2px 12px);
+  border:2px solid rgba(63,76,95,.3)}
+
+/* ---- 统计图 ---- */
+.stats{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.stats{grid-template-columns:1fr}}
+.statbox{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.statbox h3{font-size:13px;margin-bottom:14px;color:var(--sub);font-weight:700;letter-spacing:1px}
+.brow{display:grid;grid-template-columns:76px 1fr 40px;align-items:center;gap:10px;font-size:12px;margin-bottom:7px;color:var(--sub)}
+.brow span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brow span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.bbar-bg{background:var(--soft);border-radius:5px;height:16px;overflow:hidden}
+.bbar{height:100%;background:linear-gradient(90deg,var(--brand1),var(--brand2));border-radius:5px;min-width:2px}
+
+/* ---- 回到顶部 ---- */
+#toTop{position:fixed;right:20px;bottom:24px;width:44px;height:44px;border-radius:50%;border:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--brand1),var(--brand2));color:#fff;font-size:18px;box-shadow:var(--shadow-lg);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{transform:translateY(-3px)}
+
+footer{padding:28px 0 44px;font-size:12px;color:var(--sub);text-align:center;letter-spacing:.4px;line-height:2}
+::selection{background:rgba(99,102,241,.25)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1><span class="radar-dot"></span>经管实习直投雷达 <span class="en">EconIntern Radar</span></h1>
+  <div class="sub" id="subtitle">招聘信息快照 · 申请前请核对企业官网当前状态</div>
+    <div class="banner">
+      <b><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-7-7 18-2.5-7.5L3 11z"/></svg>本页岗位信息主要整理自企业招聘系统与高校就业公告；个别历史记录可能引用转载来源（快照日期 <span id="snap1">__SNAPSHOT__</span>），非实时同步；来源和核验情况见岗位卡片，网申状态与截止时间请以企业官网当前页面为准。本工具仅提供信息聚合与检索，不涉及代投、收费及任何形式的内推。</b>
+      <div id="freshness" style="display:none;margin-top:6px;border-top:1px solid #e0ddd6;padding-top:6px">
+        <b style="color:#8a6d3f"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>距快照已过 <span id="fdays"></span> 天</b>：卡片所载「剩 X 天 / 已截止」基于当前访问日期计算，各岗位实际招聘状态可能已发生变动，投递前请经「直达官网网申」核验。
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="console">
+    <div class="search-wrap">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="kw" type="search" placeholder="搜索公司 / 岗位 / 城市，如「中金」「暑期」「上海」…">
+    </div>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="num" id="m1">-</div><div class="lbl">聚合岗位记录</div></div>
+    <div class="metric"><div class="num" id="m2">-</div><div class="lbl" id="m2lab">覆盖企业</div></div>
+    <div class="metric hl"><div class="num" id="m3">-</div><div class="extra" id="m3x"></div><div class="lbl">最临近截止（不受筛选影响）</div></div>
+  </div>
+
+  <div class="main">
+    <aside>
+      <h3>筛选条件</h3>
+  <div class="mystat" id="myStat">我的投递：待投 <b class="todo-n">0</b> 条 · 已投 <b class="done-n">0</b> 条岗位</div>
+      <div class="fgroup">
+        <label>我的投递状态</label>
+        <div class="radio">
+          <label><input type="radio" name="st" value="all" checked> 全部岗位</label>
+          <label><input type="radio" name="st" value="todo"> 仅看待投递</label>
+          <label><input type="radio" name="st" value="done"> 仅看已投递</label>
+          <label><input type="radio" name="st" value="none"> 未标记的</label>
+        </div>
+        <div class="tools">
+          <button class="toolbtn" id="btnCopyTodo">复制待投清单</button>
+          <button class="toolbtn" id="btnClearMarks">清空标记</button>
+        </div>
+      </div>
+      <div class="fgroup">
+        <label>省份</label>
+        <select id="selProv"></select>
+      </div>
+      <div class="fgroup">
+        <label>城市（随省份联动，覆盖全国 332 个地级市/州）</label>
+        <select id="selCity"></select>
+      </div>
+      <div class="fgroup">
+        <label>岗位类型（可多选）</label>
+        <div class="chips" id="typeChips"></div>
+      </div>
+      <div class="fgroup">
+        <label>职能方向（可多选，命中任一即显示）</label>
+        <div class="chips" id="tagChips"></div>
+      </div>
+      <div class="fgroup">
+        <label>截止时间</label>
+        <div class="radio">
+          <label><input type="radio" name="dl" value="all" checked> 全部</label>
+          <label><input type="radio" name="dl" value="7"> 7 天内截止（红色）</label>
+          <label><input type="radio" name="dl" value="30"> 30 天内截止</label>
+          <label><input type="radio" name="dl" value="long"> 未注明截止日期</label>
+          <label><input type="radio" name="dl" value="live"> 隐藏已截止</label>
+        </div>
+      </div>
+      <button class="reset" id="btnReset">重置全部筛选</button>
+    </aside>
+
+    <div>
+      <div class="result-count" id="rc"></div>
+      <div id="list"></div>
+      <div class="stats">
+        <div class="statbox"><h3>职能分布（全部岗位）</h3><div id="stTag"></div></div>
+        <div class="statbox"><h3>省份分布（全部岗位）</h3><div id="stProv"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    经管实习直投雷达 · 数据快照 <span id="snap2">__SNAPSHOT__</span> ·<br>
+    投递入口优先使用企业官方招聘系统；历史来源与复核说明见岗位卡片 · 岗位状态以企业官网为准
+  </footer>
+</div>
+<button id="toTop" title="回到顶部" aria-label="回到顶部">↑</button>
+
+<script>
+const JOBS = __JOBS_JSON__;
+const PROV_CITIES = __PROV_CITIES__;
+const SNAP = "__SNAPSHOT__";
+const snapDate = new Date(SNAP + "T00:00:00");
+const nowDate = new Date(); nowDate.setHours(0,0,0,0);
+// 基准日：取「今天」与快照日的较大者（系统时钟早于快照时兜底，避免出现负倒计时）
+const baseDate = nowDate > snapDate ? nowDate : snapDate;
+const daysSinceSnap = Math.max(0, Math.round((nowDate - snapDate) / 86400000));
+const d = v => Math.floor((new Date(v + "T00:00:00") - baseDate) / 86400000); // 今天到截止的天数
+
+// ===== 快照时效提示 =====
+(function(){
+  if(daysSinceSnap > 0){
+    document.getElementById("freshness").style.display = "block";
+    document.getElementById("fdays").textContent = daysSinceSnap;
+  }
+})();
+
+// ===== 回到顶部 =====
+(function(){
+  const btn = document.getElementById("toTop");
+  window.addEventListener("scroll", ()=>{ btn.classList.toggle("show", window.scrollY > 600); }, {passive:true});
+  btn.onclick = ()=> window.scrollTo({top:0, behavior:"smooth"});
+})();
+
+// ===== 紧急度分级（以快照日为基准）=====
+function grade(dl){
+  if(dl === null) return {cls:"long", txt:"未注明截止"};
+  const n = d(dl);
+  if(n < 0) return {cls:"gray", txt:"已截止"};
+  if(n === 0) return {cls:"red", txt:"今日截止"};
+  if(n <= 7) return {cls:"red", txt:`剩 ${n} 天`};
+  if(n <= 30) return {cls:"orange", txt:`剩 ${n} 天`};
+  return {cls:"green", txt:`剩 ${n} 天`};
+}
+
+// ===== 指标条 =====
+(function(){
+  document.getElementById("m1").textContent = JOBS.length + " 条";
+  document.getElementById("m2").textContent = new Set(JOBS.map(j=>j.company)).size + " 家";
+  const fut = JOBS.filter(j=>j.dl && d(j.dl) >= 0).sort((a,b)=>a.dl.localeCompare(b.dl));
+  if(fut.length){
+    const g = grade(fut[0].dl);
+    const m3 = document.getElementById("m3");
+    m3.textContent = g.txt;
+    m3.style.color = g.cls==="red" ? "var(--red)" : (g.cls==="orange" ? "var(--orange)" : (g.cls==="green" ? "var(--green)" : "var(--gray)"));
+    document.getElementById("m3x").textContent = fut[0].company + " · " + (fut[0].dl||"");
+  } else { document.getElementById("m3").textContent = "—"; }
+})();
+
+// ===== 动态口径（副标题/指标条，随数据规模自动更新）=====
+(function(){
+  const nComp = new Set(JOBS.map(j=>j.company)).size;
+  const nCat = new Set(JOBS.map(j=>j.cat)).size;
+  document.getElementById("subtitle").textContent = nComp + " 家企业 · " + nCat + " 大类别岗位记录（含实习与校招）· 申请前请核对企业官网当前状态";
+  document.getElementById("m2lab").textContent = "覆盖企业（/" + nComp + "）";
+})();
+
+// ===== 我的投递状态（localStorage 持久化，跟浏览器走；异常环境降级为内存态）=====
+const ST_KEY = "radar:apply_status";
+let MARKS = {};
+try { MARKS = JSON.parse(localStorage.getItem(ST_KEY) || "{}") || {}; } catch(e){ MARKS = {}; }
+function saveMarks(){ try { localStorage.setItem(ST_KEY, JSON.stringify(MARKS)); } catch(e){} }
+const markOf = id => MARKS[id] || "";
+function toggleMark(id, act){ // act: "todo" | "done"；互斥，再点一次取消
+  MARKS[id] = (MARKS[id] === act) ? "" : act;
+  if(!MARKS[id]) delete MARKS[id];
+  saveMarks(); render();
+  // 键盘连续操作：渲染重建卡片后把焦点还原到同一按钮（否则焦点丢失回页面顶部）
+  const nb = document.querySelector('.markbtn[data-id="'+id+'"][data-act="'+act+'"]');
+  if(nb) nb.focus();
+}
+function copyTodoList(){
+  const items = JOBS.filter(j=>markOf(j.id)==="todo").sort((a,b)=>urgency(a)-urgency(b));
+  if(!items.length){ alert("还没有标记任何「待投递」岗位：先在卡片上点「待投」按钮。"); return; }
+  const text = "我的待投递清单（" + items.length + " 条 · 快照 " + SNAP + "）\n" + items.map(j=>
+    (j.dl ? (d(j.dl)<0 ? "【已截止】" : "【剩" + d(j.dl) + "天】") : "【未注明截止】") + j.company + "｜" + j.title + "｜" + j.cityStr +
+    (j.dl ? "｜截止" + j.dl : "") + "\n" + (j.ok && j.url ? j.url : "投递入口待复核，请打开来源页或企业招聘官网")).join("\n\n");
+  const done = ()=>alert("已复制 " + items.length + " 条待投递岗位到剪贴板，可直接粘贴到备忘录。");
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, ()=>fallbackCopy(text, done));
+  } else fallbackCopy(text, done);
+}
+function fallbackCopy(text, done){
+  try{
+    const ta = document.createElement("textarea"); ta.value = text;
+    ta.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); document.body.removeChild(ta); done();
+  }catch(e){ alert("复制失败，请手动截图保存清单。"); }
+}
+document.getElementById("btnCopyTodo").onclick = copyTodoList;
+document.getElementById("btnClearMarks").onclick = ()=>{
+  const n = Object.keys(MARKS).length;
+  if(n && confirm("确定清空全部 " + n + " 条投递标记？（此操作只清标记，不影响任何岗位数据）")){
+    MARKS = {}; saveMarks(); render();
+  }
+};
+
+// ===== 筛选状态 =====
+const S = {prov:"全部", city:"全部", types:new Set(), tags:new Set(), dl:"all", kw:"", st:"all"};
+
+// ===== 关键词搜索（防抖）=====
+let _kwTimer = null;
+document.getElementById("kw").oninput = function(){
+  clearTimeout(_kwTimer);
+  const v = this.value.trim();
+  _kwTimer = setTimeout(()=>{ S.kw = v.toLowerCase(); render(); }, 250);
+};
+
+const ALL_PROVS = [...new Set(JOBS.flatMap(j=>j.provs))].filter(p=>p!=="多地").sort((a,b)=>a.localeCompare(b,"zh"));
+const ALL_TAGS = [...new Set(JOBS.flatMap(j=>j.tags))].sort((a,b)=>a.localeCompare(b,"zh"));
+const ALL_TYPES = ["寒假实习","暑期实习","日常实习","校招"];
+
+// 各城市本地在挂岗位数（供城市下拉标注；不含全国/多地批次）
+const cityCnt = (()=>{ const m = new Map();
+  JOBS.forEach(j=>j.cities.forEach(c=>{ if(c!=="多地"&&c!=="全国") m.set(c,(m.get(c)||0)+1); }));
+  return m; })();
+function cityList(prov){
+  if(!prov || prov==="全部") return [];
+  return PROV_CITIES[prov] || [];
+}
+
+function initUI(){
+  const selP = document.getElementById("selProv"), selC = document.getElementById("selCity");
+  selP.innerHTML = `<option>全部</option>` + ALL_PROVS.map(p=>`<option>${p}</option>`).join("");
+  selP.onchange = ()=>{ S.prov = selP.value; S.city = "全部";
+    if(S.prov==="全国"){
+      selC.innerHTML = `<option value="全部">覆盖所有城市（全国性批次）</option>`;
+    } else {
+      selC.innerHTML = `<option value="全部">全部${S.prov==="全部"?"":"（省内全部城市）"}</option>` +
+        cityList(S.prov).map(c=>`<option value="${c}">${c}${cityCnt.get(c)?`（${cityCnt.get(c)} 条）`:""}</option>`).join("");
+    }
+    render(); };
+  selC.onchange = ()=>{ S.city = selC.value; render(); };
+  document.getElementById("tagChips").innerHTML = ALL_TAGS.map(t=>`<span class="chip" data-t="${t}">${t}</span>`).join("");
+  document.getElementById("tagChips").onclick = e=>{
+    if(!e.target.classList.contains("chip")) return;
+    const t = e.target.dataset.t;
+    e.target.classList.toggle("on");
+    S.tags.has(t) ? S.tags.delete(t) : S.tags.add(t);
+    render(); };
+  document.getElementById("typeChips").innerHTML = ALL_TYPES.map(t=>`<span class="chip ctype" data-t="${t}">${t}</span>`).join("");
+  document.getElementById("typeChips").onclick = e=>{
+    if(!e.target.classList.contains("chip")) return;
+    const t = e.target.dataset.t;
+    e.target.classList.toggle("on");
+    S.types.has(t) ? S.types.delete(t) : S.types.add(t);
+    render(); };
+  document.querySelectorAll('input[name=dl]').forEach(r=>r.onchange = ()=>{ S.dl = r.value; render(); });
+  document.querySelectorAll('input[name=st]').forEach(r=>r.onchange = ()=>{ S.st = r.value; render(); });
+  document.getElementById("btnReset").onclick = ()=>{
+    S.prov="全部"; S.city="全部"; S.tags.clear(); S.types.clear(); S.dl="all"; S.kw=""; S.st="all";
+    selP.value="全部"; selC.innerHTML = `<option>全部</option>`;
+    const _kw = document.getElementById("kw"); if(_kw) _kw.value = "";
+    document.querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));
+    document.querySelector('input[name=dl][value=all]').checked = true;
+    document.querySelector('input[name=st][value=all]').checked = true;
+    render(); };
+}
+
+function match(j){
+  // 岗位类型：多选命中任一即保留（OR）；未选=全部
+  if(S.types.size && ![...S.types].includes(j.jtype)) return false;
+  // 省份：全国批次覆盖全部省份，任何省份下可见
+  if(S.prov!=="全部" && !j.provs.includes(S.prov)) return false;
+  // 城市：选具体城市时，岗位城市列表含该城，或为“多地”/“全国”批次（该省任何城市可见）
+  if(S.city!=="全部" && !j.cities.includes(S.city) && !j.cities.includes("多地") && !j.cities.includes("全国")) return false;
+  if(S.tags.size && ![...S.tags].some(t=>j.tags.includes(t))) return false;
+  if(S.kw && !( (j.company+" "+j.title+" "+j.cityStr+" "+(j.req||"")).toLowerCase().includes(S.kw) )) return false;
+  if(S.dl==="7" && !(j.dl && d(j.dl)>=0 && d(j.dl)<=7)) return false;
+  if(S.dl==="30" && !(j.dl && d(j.dl)>=0 && d(j.dl)<=30)) return false;
+  if(S.dl==="long" && j.dl!==null) return false;
+  if(S.dl==="live" && (j.dl!==null && d(j.dl)<0)) return false;  // 隐藏已截止（保留未注明的）
+  // 我的投递状态
+  if(S.st==="todo" && markOf(j.id)!=="todo") return false;
+  if(S.st==="done" && markOf(j.id)!=="done") return false;
+  if(S.st==="none" && markOf(j.id)!=="") return false;
+  return true;
+}
+
+// 倒计时进度条：30 天视角内剩余比例（越紧急越短）
+function dlbar(j){
+  if(j.dl === null) return "";
+  const n = d(j.dl);
+  if(n < 0) return `<div class="dlbar"><i style="width:0%;background:var(--gray)"></i></div>`;
+  const pct = Math.max(4, Math.min(100, Math.round(n / 30 * 100)));
+  const color = n <= 7 ? "var(--red)" : (n <= 30 ? "var(--orange)" : "var(--green)");
+  return `<div class="dlbar" title="距截止 ${n} 天（30 天视角）"><i style="width:${pct}%;background:${color}"></i></div>`;
+}
+
+function urgency(j){
+  if(j.dl === null) return 4;
+  const n = d(j.dl);
+  if(n < 0) return 5;
+  if(n <= 7) return 1;
+  if(n <= 30) return 2;
+  return 3;
+}
+
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function card(j){
+  const E = {title:esc(j.title), company:esc(j.company), cat:esc(j.cat), jtype:esc(j.jtype),
+             cityStr:esc(j.cityStr), tags:j.tags.map(esc), req:esc(j.req), src:esc(j.src),
+             url:esc(j.url), note:esc(j.note||""), chk:esc(j.chk||""), pub:esc(j.pub||"—"),
+             ext:esc(j.ext||""), dl:esc(j.dl||"")};
+  const publishedLabel = j.pub && j.ext && j.pub===j.ext
+    ? `日期 ${E.pub}（与快照采集日相同，未单独核实）`
+    : (j.pub ? `发布日期 ${E.pub}` : "发布日期未注明");
+  const g = grade(j.dl);
+  const exCls = g.cls==="gray" && j.dl && d(j.dl)<0 ? " expired" : "";
+  const mk = markOf(j.id);
+  const mkCls = mk==="todo" ? " todo" : (mk==="done" ? " done" : "");
+  return `<div class="card ${g.cls==="red"?"top":(g.cls==="orange"?"warn":(g.cls==="green"?"steady":""))}${exCls}${mkCls}">
+    <div class="chead"><div>
+      <div class="ctitle"><span class="co">${E.company}</span> · ${E.title}</div>
+      <div class="ccompany"><span class="badge b-${E.cat}">${E.cat}</span> <span class="tbadge t-${E.jtype}">${E.jtype}</span></div>
+    </div><span class="dl ${g.cls}">${j.dl?("截止 "+E.dl):"未注明截止日期"} · ${g.txt}</span></div>
+    <div class="trow">
+      <span class="loc"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg> ${E.cityStr}</span>
+      ${E.tags.map(t=>`<span class="tag">${t}</span>`).join("")}
+    </div>
+    <button class="creq" type="button" aria-expanded="false" onclick="this.classList.toggle('open');this.setAttribute('aria-expanded',this.classList.contains('open'))">${E.req}</button>
+    ${dlbar(j)}
+    <div class="cfoot">
+      <span class="src">${publishedLabel} · 参考来源：${E.src?(E.src===E.url?"同网申入口（官方页面）":`<a href="${E.src}" target="_blank" rel="noopener">打开来源页面</a>`):"未记录来源链接"} · 抽取 ${E.ext}</span>
+      <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <span class="markbtns">
+          <span class="markbtn todo${markOf(j.id)==="todo"?" on":""}" data-id="${j.id}" data-act="todo" role="button" tabindex="0" title="加入我的待投清单（回车/空格触发）">待投</span>
+          <span class="markbtn done${markOf(j.id)==="done"?" on":""}" data-id="${j.id}" data-act="done" role="button" tabindex="0" title="标记为已投递（回车/空格触发）">已投递</span>
+        </span>${markOf(j.id)==="done"?'<span class="donemark">已投递</span>':""}
+        ${j.ok && E.url?`<a class="go" href="${E.url}" target="_blank" rel="noopener">直达官网网申 →</a>`:"<span class=\"go-disabled\" title=\"该投递链接未通过最近一次可达性检查；请通过来源页或企业招聘官网查找\">投递入口待复核</span>"}
+      </span>
+    </div>${E.chk?`<details class="check-note"><summary>链接与来源复核：${E.chk} · ${j.ok?"入口可达":"入口暂不可达"}（不代表岗位在招）</summary><div class="check-body">${E.note||"未记录原因"}</div></details>`:""}</div>`;
+}
+
+function bars(el, kv, unit){
+  const max = Math.max(...kv.map(x=>x[1]), 1);
+  el.innerHTML = kv.map(([k,v])=>`<div class="brow"><span title="${esc(k)}">${esc(k)}</span>
+    <div class="bbar-bg"><div class="bbar" style="width:${v/max*100}%"></div></div>
+    <span>${v}${unit||""}</span></div>`).join("");
+}
+
+document.getElementById("list").addEventListener("click", e=>{
+  const btn = e.target.closest(".markbtn");
+  if(btn){ toggleMark(btn.dataset.id, btn.dataset.act); e.stopPropagation(); }
+});
+document.getElementById("list").addEventListener("keydown", e=>{ // 无障碍：回车/空格触发标记
+  if(e.key!=="Enter" && e.key!==" ") return;
+  const btn = e.target.closest && e.target.closest(".markbtn");
+  if(btn){ e.preventDefault(); toggleMark(btn.dataset.id, btn.dataset.act); }
+});
+
+function render(){
+  // 我的投递进度统计
+  const nTodo = JOBS.filter(j=>markOf(j.id)==="todo").length;
+  const nDone = JOBS.filter(j=>markOf(j.id)==="done").length;
+  const ms = document.getElementById("myStat");
+  ms.innerHTML = "我的投递：待投 <b class=\"todo-n\">" + nTodo + "</b> · 已投 <b class=\"done-n\">" + nDone + "</b> 条岗位";
+  const list = JOBS.filter(match).sort((a,b)=> urgency(a)-urgency(b) || (a.dl||"9999").localeCompare(b.dl||"9999"));
+  const rc = document.getElementById("rc");
+  if(list.length){
+    if(S.prov!=="全部" && S.prov!=="全国" && S.city!=="全部"){
+      const local = list.filter(j=>j.cities.includes(S.city)).length;
+      rc.textContent = `共 ${list.length} 条：本地 ${local} 条 + 覆盖本城的全国/多地批次 ${list.length-local} 条`;
+    } else {
+      rc.textContent = `共 ${list.length} 条岗位满足当前筛选`;
+    }
+  } else rc.textContent = "";
+  document.getElementById("list").innerHTML = list.length
+    ? list.map(card).join("")
+    : `<div class="empty"><span class="big"></span>没有找到符合条件的岗位<br>试试放宽筛选：省份选「全部」、清空搜索关键词、取消类型或职能多选，或把截止时间切回「全部」。<br>
+「多地/全国」批次覆盖所有城市：选任何城市都会显示（银行的全国性招聘即属此类）。若选了具体城市仍无结果，说明该城本地暂无在挂岗位。</div>`;
+}
+
+initUI();
+bars(document.getElementById("stTag"), ALL_TAGS.map(t=>[t, JOBS.filter(j=>j.tags.includes(t)).length]));
+// 省份分布口径：按岗位数计，全国批次单列「全国」一行（不拆 31 省重复计数）；多地为附加维度不单独计数
+const provCount = () => {
+  const m = new Map();
+  JOBS.forEach(j=>{
+    const cs = j.cities;
+    if(cs.includes("全国")){ m.set("全国（全国性批次）", (m.get("全国（全国性批次）")||0)+1); return; }
+    j.provs.filter(p=>p!=="多地").forEach(p=>m.set(p,(m.get(p)||0)+1));
+  });
+  return [...m].sort((a,b)=>b[1]-a[1]);
+};
+bars(document.getElementById("stProv"), provCount());
+render();
+</script>
+</body>
+</html>
