@@ -30,12 +30,15 @@ def load_jobs():
         raise FileNotFoundError(f"岗位数据库不存在：{DB}")
     with sqlite3.connect(DB) as con:
         df = pd.read_sql_query(
-            "SELECT * FROM jobs WHERE status='展示中'", con)
+            "SELECT * FROM jobs WHERE status IN ('展示中', '在招')", con)
     for col in ["func_tags", "cities", "provinces"]:
         df[col] = df[col].apply(json.loads)
     df["deadline_d"] = df["deadline"].apply(parse_iso_date)
     df["link_valid"] = pd.to_numeric(df["link_valid"], errors="coerce").fillna(0).astype(int)
-    searchable = ["company", "title", "job_type", "func_raw", "cities_raw", "city_str", "requirement"]
+    searchable = [
+        "company", "title", "job_type", "func_raw", "func_tags",
+        "cities_raw", "cities", "provinces", "city_str", "requirement",
+    ]
     df["search_text"] = df[searchable].fillna("").astype(str).agg(" ".join, axis=1).str.casefold()
     return df
 

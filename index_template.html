@@ -152,9 +152,36 @@ select:focus{border-color:var(--accent)}
 .creq:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 .creq:hover{color:var(--ink)}
 .creq.open{-webkit-line-clamp:unset}
-.cfoot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px;flex-wrap:wrap}
+.cfoot{display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-top:14px}
+.cfoot .src{align-self:flex-start}
+.viewtabs{display:flex;gap:8px;margin:0 0 14px}
+.viewtab{padding:7px 20px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--sub);cursor:pointer;font-size:13px;font-weight:600}
+.viewtab:hover{border-color:var(--accent);color:var(--ink)}
+.viewtab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+body.view-agenda .main, body.view-marks .main{display:none}
+body.view-agenda .viewtabs, body.view-marks .viewtabs{margin-bottom:16px}
+body.view-agenda .toppanels{display:grid !important;grid-template-columns:1fr 1fr;gap:14px}
+body:not(.view-agenda) .toppanels{display:none !important}
+body.view-marks .marksview{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){body.view-marks .marksview{grid-template-columns:1fr}}
+.marksview{display:none}
+.marksview .statbox{margin:0}
+.mco{color:var(--ink);font-weight:600}
+.tday-red{color:var(--red);font-weight:700}
+.tday-orange{color:var(--orange);font-weight:700}
+.tday-green{color:var(--green);font-weight:700}
+.ttime{color:#4a5a75;font-weight:600}
+.toppanels{display:none;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 16px}
+@media(max-width:760px){.toppanels{grid-template-columns:1fr}}
+.toppanels.show{display:grid}
+.toppanels .statbox{margin:0}
+.tpline{font-size:13px;color:var(--sub);line-height:2}
+.tpline .tco{color:var(--ink);font-weight:600}
 /* ===== 我的投递状态 ===== */
-.markbtns{display:flex;gap:6px}
+.markbtns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.markrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px;justify-content:flex-end}
+.mkback{border:1px dashed var(--line);border-radius:6px;padding:1.5px 10px;font-size:11px;color:var(--sub);cursor:pointer;white-space:nowrap;user-select:none}
+.mkback:hover{border-color:var(--orange);color:#8a6d3f}
 .markbtn{border:1px solid var(--line);border-radius:8px;padding:4px 11px;font-size:12px;cursor:pointer;
   background:var(--card);color:var(--sub);font-weight:500;transition:all .18s;user-select:none}
 .markbtn:hover{border-color:var(--accent);color:var(--ink)}
@@ -163,8 +190,11 @@ select:focus{border-color:var(--accent)}
 .markbtn.done.on{background:linear-gradient(135deg,#4e7a63,#5e8f77);color:#fff;border-color:transparent;
   box-shadow:0 3px 10px rgba(78,122,99,.30)}
 .card.todo{border-color:rgba(107,122,140,.45)}
-.card.done{opacity:.75}
 .donemark{background:#e3ece7;color:#4e7a63;border-radius:6px;padding:1.5px 9px;font-size:11px;font-weight:600;white-space:nowrap}
+.stagebtns{display:inline-flex;gap:4px;margin-left:6px;flex-wrap:wrap}
+.stagebtn{border:1px solid var(--line);border-radius:6px;padding:1.5px 8px;font-size:11px;cursor:pointer;color:var(--sub);user-select:none;background:var(--card);transition:all .15s}
+.stagebtn:hover{border-color:var(--accent);color:var(--ink)}
+.stagebtn.on{background:linear-gradient(135deg,#3d5a80,#5b7fa6);color:#fff;border-color:transparent;font-weight:600}
 .mystat{background:linear-gradient(135deg,rgba(63,76,95,.06),rgba(107,122,140,.06));border:1px solid var(--line);
   border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--sub);line-height:2;margin-bottom:16px}
 .mystat b{color:var(--ink);font-variant-numeric:tabular-nums}
@@ -177,11 +207,6 @@ select:focus{border-color:var(--accent)}
 .src{font-size:11.5px;color:#5a5f67}
 .src a{color:var(--sub);text-decoration:underline;text-underline-offset:2px}
 .src a:hover{color:var(--accent)}
-.check-note{margin-top:9px;font-size:12px;color:var(--sub)}
-.check-note summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px}
-.check-note summary::-webkit-details-marker{display:none}
-.check-note summary::before{content:"↗";font-size:13px;color:var(--accent)}
-.check-note .check-body{margin:6px 0 0;padding:8px 10px;background:var(--soft);border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
 .go{background:linear-gradient(135deg,var(--brand1),var(--brand2));color:#fff;border-radius:10px;padding:8px 18px;
   font-size:13px;font-weight:600;text-decoration:none;display:inline-block;letter-spacing:.5px;
   transition:transform .18s,box-shadow .18s;box-shadow:0 3px 10px rgba(63,76,95,.28)}
@@ -215,6 +240,27 @@ select:focus{border-color:var(--accent)}
 
 footer{padding:28px 0 44px;font-size:12px;color:var(--sub);text-align:center;letter-spacing:.4px;line-height:2}
 ::selection{background:rgba(99,102,241,.25)}
+
+.pager{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin:22px 0 6px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.pgbtn{padding:5px 13px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--sub);cursor:pointer;font-size:13px;user-select:none}
+.pgbtn:hover{border-color:var(--accent);color:var(--ink)}
+.pgbtn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pgbtn.dis{opacity:.35;cursor:default}
+.pginfo{font-size:12px;color:var(--sub);margin:0 8px}
+.pgjump{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--sub);margin-left:8px}
+.pgjump input{width:52px;padding:4px 6px;border:1px solid var(--line);border-radius:8px;font-size:12.5px;text-align:center;background:var(--card);color:var(--ink);font-family:inherit}
+.pgjump input:focus{outline:none;border-color:var(--accent)}
+.pgjump input::-webkit-outer-spin-button,.pgjump input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.pgjump input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.barfold{border:1px dashed var(--line);border-radius:8px;text-align:center;padding:5px 0;font-size:12px;color:var(--sub);cursor:pointer;margin-top:6px;user-select:none}
+.barfold:hover{border-color:var(--accent);color:var(--ink)}
+.stginline{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 0;padding:9px 12px;background:var(--soft);border-radius:10px;font-size:12px}
+.stginline .stglbl{font-weight:600;color:var(--ink)}
+.stginline label{color:var(--sub)}
+.stginline input[type=date],.stginline input[type=datetime-local]{padding:5px 8px;border:1px solid var(--line);border-radius:7px;font-size:12px;background:var(--card);color:var(--ink)}
+.stginline button{padding:5px 14px;border-radius:7px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:12px;color:var(--sub)}
+.stginline button:hover{border-color:var(--accent)}
+.stginline .siOk{background:var(--ink);color:#fff;border-color:var(--ink)}
 </style>
 </head>
 <body>
@@ -223,9 +269,9 @@ footer{padding:28px 0 44px;font-size:12px;color:var(--sub);text-align:center;let
     <h1><span class="radar-dot"></span>经管实习直投雷达 <span class="en">EconIntern Radar</span></h1>
   <div class="sub" id="subtitle">招聘信息快照 · 申请前请核对企业官网当前状态</div>
     <div class="banner">
-      <b><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-7-7 18-2.5-7.5L3 11z"/></svg>本页岗位信息主要整理自企业招聘系统与高校就业公告；个别历史记录可能引用转载来源（快照日期 <span id="snap1">__SNAPSHOT__</span>），非实时同步；来源和核验情况见岗位卡片，网申状态与截止时间请以企业官网当前页面为准。本工具仅提供信息聚合与检索，不涉及代投、收费及任何形式的内推。</b>
+      <b><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-7-7 18-2.5-7.5L3 11z"/></svg>本页岗位信息主要整理自企业招聘系统。网申状态与截止时间请以企业官网当前页面为准。本工具仅提供信息聚合与检索，不涉及代投、收费及任何形式的内推。</b>
       <div id="freshness" style="display:none;margin-top:6px;border-top:1px solid #e0ddd6;padding-top:6px">
-        <b style="color:#8a6d3f"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>距快照已过 <span id="fdays"></span> 天</b>：卡片所载「剩 X 天 / 已截止」基于当前访问日期计算，各岗位实际招聘状态可能已发生变动，投递前请经「直达官网网申」核验。
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>卡片所载「剩 X 天 / 已截止」基于当前访问日期计算，各岗位实际招聘状态可能已发生变动，投递前请经「直达官网网申」核验。
       </div>
     </div>
   </div>
@@ -245,10 +291,23 @@ footer{padding:28px 0 44px;font-size:12px;color:var(--sub);text-align:center;let
     <div class="metric hl"><div class="num" id="m3">-</div><div class="extra" id="m3x"></div><div class="lbl">最临近截止（不受筛选影响）</div></div>
   </div>
 
+  <div class="viewtabs">
+    <button class="viewtab on" id="tabJobs" type="button">岗位列表</button>
+    <button class="viewtab" id="tabAgenda" type="button">我的日程</button>
+    <button class="viewtab" id="tabMarks" type="button">我的投递</button>
+  </div>
+  <div class="toppanels" id="topPanels">
+    <div class="statbox"><h3>近期日程</h3><div id="agendaBox" class="tpline"></div></div>
+    <div class="statbox"><h3>等待回复</h3><div id="waitBox" class="tpline"></div></div>
+  </div>
+
+  <div class="marksview" id="marksBox"></div>
+
   <div class="main">
     <aside>
       <h3>筛选条件</h3>
   <div class="mystat" id="myStat">我的投递：待投 <b class="todo-n">0</b> 条 · 已投 <b class="done-n">0</b> 条岗位</div>
+        <div class="mystat" id="myStage" style="font-size:12px;color:var(--sub);margin-top:2px"></div>
       <div class="fgroup">
         <label>我的投递状态</label>
         <div class="radio">
@@ -257,11 +316,23 @@ footer{padding:28px 0 44px;font-size:12px;color:var(--sub);text-align:center;let
           <label><input type="radio" name="st" value="done"> 仅看已投递</label>
           <label><input type="radio" name="st" value="none"> 未标记的</label>
         </div>
+      </div>
+      <div class="fgroup" id="stageGroup" style="display:none">
+        <label>已投递阶段（次筛选）</label>
+        <select id="selStage">
+          <option value="all">全部阶段</option>
+          <option value="done">已投递（未进环节）</option>
+          <option value="test">测评</option>
+          <option value="written">笔试</option>
+          <option value="interview1">初面</option>
+          <option value="interview2">终面</option>
+          <option value="offer">Offer</option>
+        </select>
+      </div>
         <div class="tools">
           <button class="toolbtn" id="btnCopyTodo">复制待投清单</button>
           <button class="toolbtn" id="btnClearMarks">清空标记</button>
         </div>
-      </div>
       <div class="fgroup">
         <label>省份</label>
         <select id="selProv"></select>
@@ -269,6 +340,10 @@ footer{padding:28px 0 44px;font-size:12px;color:var(--sub);text-align:center;let
       <div class="fgroup">
         <label>城市（随省份联动，覆盖全国 332 个地级市/州）</label>
         <select id="selCity"></select>
+      </div>
+      <div class="fgroup">
+        <label>行业类型（可多选）</label>
+        <div class="chips" id="catChips"></div>
       </div>
       <div class="fgroup">
         <label>岗位类型（可多选）</label>
@@ -294,6 +369,7 @@ footer{padding:28px 0 44px;font-size:12px;color:var(--sub);text-align:center;let
     <div>
       <div class="result-count" id="rc"></div>
       <div id="list"></div>
+  <div class="pager" id="pager"></div>
       <div class="stats">
         <div class="statbox"><h3>职能分布（全部岗位）</h3><div id="stTag"></div></div>
         <div class="statbox"><h3>省份分布（全部岗位）</h3><div id="stProv"></div></div>
@@ -302,8 +378,8 @@ footer{padding:28px 0 44px;font-size:12px;color:var(--sub);text-align:center;let
   </div>
 
   <footer>
-    经管实习直投雷达 · 数据快照 <span id="snap2">__SNAPSHOT__</span> ·<br>
-    投递入口优先使用企业官方招聘系统；历史来源与复核说明见岗位卡片 · 岗位状态以企业官网为准
+    经管实习直投雷达<br>
+    投递入口优先使用企业官方招聘系统 · 岗位状态以企业官网为准
   </footer>
 </div>
 <button id="toTop" title="回到顶部" aria-label="回到顶部">↑</button>
@@ -323,7 +399,6 @@ const d = v => Math.floor((new Date(v + "T00:00:00") - baseDate) / 86400000); //
 (function(){
   if(daysSinceSnap > 0){
     document.getElementById("freshness").style.display = "block";
-    document.getElementById("fdays").textContent = daysSinceSnap;
   }
 })();
 
@@ -372,19 +447,119 @@ const ST_KEY = "radar:apply_status";
 let MARKS = {};
 try { MARKS = JSON.parse(localStorage.getItem(ST_KEY) || "{}") || {}; } catch(e){ MARKS = {}; }
 function saveMarks(){ try { localStorage.setItem(ST_KEY, JSON.stringify(MARKS)); } catch(e){} }
-const markOf = id => MARKS[id] || "";
-function toggleMark(id, act){ // act: "todo" | "done"；互斥，再点一次取消
-  MARKS[id] = (MARKS[id] === act) ? "" : act;
-  if(!MARKS[id]) delete MARKS[id];
-  saveMarks(); render();
-  // 键盘连续操作：渲染重建卡片后把焦点还原到同一按钮（否则焦点丢失回页面顶部）
-  const nb = document.querySelector('.markbtn[data-id="'+id+'"][data-act="'+act+'"]');
-  if(nb) nb.focus();
+function todayStr(){ const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+const STAGES = [ {k:"test", n:"测评"}, {k:"written", n:"笔试"}, {k:"interview1", n:"初面"}, {k:"interview2", n:"终面"}, {k:"offer", n:"Offer"} ];
+const stageName = k => { const s = STAGES.find(s=>s.k===k); return s ? s.n : ""; };
+// MARKS 格式（对象）："todo" | {done:"投递日", stage:"阶段key", stageAt:"进入日", evt:"约定时间(笔试/面试)"}
+// 旧字符串格式（done@日期 / done@日期>阶段@日期）读取时自动迁移
+function normMark(v){
+  if(v === "todo" || (v && typeof v === "object")) return v;
+  const s = String(v || "");
+  const m1 = s.match(/^done@(\d{4}-\d{2}-\d{2})$/);
+  if(m1) return {done:m1[1]};
+  const m2 = s.match(/^done@(\d{4}-\d{2}-\d{2})>([a-z0-9]+)@(\d{4}-\d{2}-\d{2})$/);
+  if(m2) return {done:m2[1], stage:m2[2], stageAt:m2[3]};
+  return "";
+}
+function markOf(id){ const v = normMark(MARKS[id]); return v === "todo" ? "todo" : (v && v.done ? "done" : ""); }
+function stageOf(id){ const v = normMark(MARKS[id]); if(!v || !v.stage) return null; const st = STAGES.find(s=>s.k===v.stage); return st ? {k:v.stage, n:st.n, date:v.stageAt, evt:v.evt || ""} : null; }
+function markAppliedDate(id){ const v = normMark(MARKS[id]); return (v && v.done) || ""; }
+function daysSince(dateStr){ if(!dateStr) return ""; try { return Math.max(0, Math.round((new Date(todayStr()) - new Date(dateStr)) / 86400000)); } catch(e){ return ""; } }
+function fmtEvt(s){ return String(s || "").replace("T", " "); }
+function daysUntil(dateStr){ if(!dateStr) return ""; try { return Math.round((new Date(dateStr) - new Date(todayStr())) / 86400000); } catch(e){ return ""; } }
+// 行内阶段表单：点击环节按钮在该卡片下方展开
+function inlineForm(card){ return card.querySelector(".stginline"); }
+function removeInline(card){ const f = inlineForm(card); if(f) f.remove(); }
+function stageEvtKey(key){ return ["written","interview1","interview2"].includes(key); }
+function toggleStageInline(btn){
+  const card = btn.closest(".card"); const id = btn.dataset.id, key = btn.dataset.stage;
+  if(key === "offer"){ setStage(id, "offer", "", ""); return; } // Offer 直接标记，无时间输入
+  const ex = inlineForm(card);
+  if(ex && ex.dataset.key === key && ex.dataset.for === "stage"){ removeInline(card); return; }
+  removeInline(card);
+  const v = normMark(MARKS[id]) || {};
+  const st = STAGES.find(s=>s.k===key);
+  const at = (v.stage===key && v.stageAt) ? v.stageAt : "";
+  const ev = (v.stage===key && v.evt) ? v.evt : "";
+  const EVT_LBL = {test:"测评截止时间", written:"笔试时间", interview1:"初面时间", interview2:"终面时间"};
+  const div = document.createElement("div");
+  div.className = "stginline"; div.dataset.key = key; div.dataset.for = "stage";
+  div.innerHTML = `<span class="stglbl">${st.n}</span>`
+    + (EVT_LBL[key] ? `<label>${EVT_LBL[key]}</label><input type="datetime-local" class="siEvt" value="${ev}">` : "")
+    + (key === "test" ? `<label>完成测评时间</label><input type="date" class="siAt" value="${at}">` : "")
+    + `<button type="button" class="siOk">确定</button><button type="button" class="siCancel">取消</button>`
+    + (v.stage===key ? `<button type="button" class="siClear">清除环节</button>` : "");
+  card.querySelector(".cfoot").after(div);
+}
+function showAppliedInline(card, id){
+  removeInline(card);
+  const v = normMark(MARKS[id]) || {};
+  const EVT_LBL = {test:"测评截止时间", written:"笔试时间", interview1:"初面时间", interview2:"终面时间"};
+  const div = document.createElement("div");
+  div.className = "stginline"; div.dataset.for = "applied";
+  const opts = ['','test','written','interview1','interview2','offer'].map(k=>{
+    const st = STAGES.find(s=>s.k===k);
+    return `<option value="${k}"${v.stage===k?" selected":""}>${st ? st.n : "仅标记已投递"}</option>`;
+  }).join("");
+  const cur = v.stage || "";
+  div.innerHTML = `<span class="stglbl">投递日期</span><input type="date" class="siAt" value="${v.done || todayStr()}">`
+    + `<label>进入阶段</label><select class="siStage">${opts}</select>`
+    + `<span class="siStageFields"${cur && cur!=="offer" ? "" : ' style="display:none"'}>${EVT_LBL[cur] ? `<label>${EVT_LBL[cur]}</label><input type="datetime-local" class="siEvt" value="${v.evt || ""}">` : ""}${cur==="test" ? `<label>完成测评时间</label><input type="date" class="siAt2" value="${v.stageAt || ""}">` : ""}</span>`
+    + `<button type="button" class="siOk">确定</button><button type="button" class="siCancel">取消</button>`;
+  const sel = div.querySelector(".siStage");
+  sel.onchange = ()=>{
+    const k = sel.value;
+    const sf = div.querySelector(".siStageFields");
+    if(!k || k === "offer"){ sf.style.display = "none"; sf.innerHTML = ""; return; }
+    sf.style.display = "";
+    sf.innerHTML = (EVT_LBL[k] ? `<label>${EVT_LBL[k]}</label><input type="datetime-local" class="siEvt">` : "")
+      + (k === "test" ? `<label>完成测评时间</label><input type="date" class="siAt2">` : "");
+  };
+  card.querySelector(".cfoot").after(div);
+}
+function toggleAppliedInline(dm){
+  const card = dm.closest(".card"); const id = dm.dataset.id;
+  const ex = inlineForm(card);
+  if(ex && ex.dataset.for === "applied"){ removeInline(card); return; }
+  showAppliedInline(card, id);
+}
+function setStage(id, key, doneAt, evt){ // evt=约定/截止时间（datetime，可为空），doneAt=完成时间（date，可为空）
+  const v = normMark(MARKS[id]);
+  if(!v || !v.done) return;
+  v.stage = key; v.stageAt = doneAt || ""; v.evt = evt || "";
+  MARKS[id] = v; saveMarks(); render();
+}
+function setAppliedDate(id, d0){ // 修改投递日期
+  const v = normMark(MARKS[id]);
+  if(!v || !v.done) return;
+  v.done = d0 || v.done; MARKS[id] = v; saveMarks(); render();
+}
+function toggleMark(id, act){ // act: "todo" | "done"；互斥，再点一次取消；done 记录真实投递日期
+  if(act === "todo"){
+    MARKS[id] = (markOf(id) === act) ? undefined : "todo";
+    if(!MARKS[id]) delete MARKS[id];
+    saveMarks(); render();
+    const nb = document.querySelector('.markbtn[data-id="'+id+'"][data-act="'+act+'"]');
+    if(nb) nb.focus();
+    return;
+  }
+  if(markOf(id) === "done"){ // 再点取消已投递
+    delete MARKS[id]; saveMarks(); render();
+    const nb = document.querySelector('.markbtn[data-id="'+id+'"][data-act="'+act+'"]');
+    if(nb) nb.focus();
+    return;
+  }
+  // 标记已投递：先在卡片下方展开日期表单（不立即渲染，避免筛选视图下卡片被移除、来不及输入日期）
+  MARKS[id] = {done: todayStr()};
+  saveMarks();
+  const btn = document.querySelector('.markbtn.done[data-id="'+id+'"]');
+  const card = btn ? btn.closest(".card") : null;
+  if(card){ showAppliedInline(card, id); } else { render(); }
 }
 function copyTodoList(){
   const items = JOBS.filter(j=>markOf(j.id)==="todo").sort((a,b)=>urgency(a)-urgency(b));
   if(!items.length){ alert("还没有标记任何「待投递」岗位：先在卡片上点「待投」按钮。"); return; }
-  const text = "我的待投递清单（" + items.length + " 条 · 快照 " + SNAP + "）\n" + items.map(j=>
+  const text = "我的待投递清单（" + items.length + " 条）\n" + items.map(j=>
     (j.dl ? (d(j.dl)<0 ? "【已截止】" : "【剩" + d(j.dl) + "天】") : "【未注明截止】") + j.company + "｜" + j.title + "｜" + j.cityStr +
     (j.dl ? "｜截止" + j.dl : "") + "\n" + (j.ok && j.url ? j.url : "投递入口待复核，请打开来源页或企业招聘官网")).join("\n\n");
   const done = ()=>alert("已复制 " + items.length + " 条待投递岗位到剪贴板，可直接粘贴到备忘录。");
@@ -408,7 +583,7 @@ document.getElementById("btnClearMarks").onclick = ()=>{
 };
 
 // ===== 筛选状态 =====
-const S = {prov:"全部", city:"全部", types:new Set(), tags:new Set(), dl:"all", kw:"", st:"all"};
+const S = {prov:"全部", city:"全部", types:new Set(), tags:new Set(), dl:"all", kw:"", st:"all", stage:"all", cats:null, page:1, _fp:""};
 
 // ===== 关键词搜索（防抖）=====
 let _kwTimer = null;
@@ -450,6 +625,15 @@ function initUI(){
     e.target.classList.toggle("on");
     S.tags.has(t) ? S.tags.delete(t) : S.tags.add(t);
     render(); };
+  const ALL_CATS = [...new Set(JOBS.map(j=>j.cat))].sort((a,b)=> a.localeCompare(b, "zh"));
+  document.getElementById("catChips").innerHTML = ALL_CATS.map(c=>`<span class="chip cat" data-c="${c}">${c}</span>`).join("");
+  document.getElementById("catChips").onclick = e=>{
+    const c = e.target.dataset.c; if(!c) return;
+    if(!S.cats) S.cats = new Set();
+    S.cats.has(c) ? S.cats.delete(c) : S.cats.add(c);
+    e.target.classList.toggle("on");
+    render();
+  };
   document.getElementById("typeChips").innerHTML = ALL_TYPES.map(t=>`<span class="chip ctype" data-t="${t}">${t}</span>`).join("");
   document.getElementById("typeChips").onclick = e=>{
     if(!e.target.classList.contains("chip")) return;
@@ -458,19 +642,24 @@ function initUI(){
     S.types.has(t) ? S.types.delete(t) : S.types.add(t);
     render(); };
   document.querySelectorAll('input[name=dl]').forEach(r=>r.onchange = ()=>{ S.dl = r.value; render(); });
-  document.querySelectorAll('input[name=st]').forEach(r=>r.onchange = ()=>{ S.st = r.value; render(); });
+  document.querySelectorAll('input[name=st]').forEach(r=>r.onchange = ()=>{ S.st = r.value; S.stage = "all"; const sg = document.getElementById("stageGroup"); if(sg){ sg.style.display = (S.st==="done") ? "" : "none"; } const ss = document.getElementById("selStage"); if(ss) ss.value = "all"; render(); });
+  const selStg = document.getElementById("selStage");
+  if(selStg) selStg.onchange = ()=>{ S.stage = selStg.value; render(); };
   document.getElementById("btnReset").onclick = ()=>{
-    S.prov="全部"; S.city="全部"; S.tags.clear(); S.types.clear(); S.dl="all"; S.kw=""; S.st="all";
+    S.prov="全部"; S.city="全部"; S.tags.clear(); S.types.clear(); if(S.cats) S.cats.clear(); S.dl="all"; S.kw=""; S.st="all"; S.stage="all";
+    document.querySelectorAll("#catChips .chip.on").forEach(c=>c.classList.remove("on"));
     selP.value="全部"; selC.innerHTML = `<option>全部</option>`;
     const _kw = document.getElementById("kw"); if(_kw) _kw.value = "";
     document.querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));
     document.querySelector('input[name=dl][value=all]').checked = true;
     document.querySelector('input[name=st][value=all]').checked = true;
+    const sg2 = document.getElementById("stageGroup"); if(sg2) sg2.style.display = "none";
     render(); };
 }
 
 function match(j){
   // 岗位类型：多选命中任一即保留（OR）；未选=全部
+  if(S.cats && S.cats.size && ![...S.cats].includes(j.cat)) return false;
   if(S.types.size && ![...S.types].includes(j.jtype)) return false;
   // 省份：全国批次覆盖全部省份，任何省份下可见
   if(S.prov!=="全部" && !j.provs.includes(S.prov)) return false;
@@ -485,6 +674,11 @@ function match(j){
   // 我的投递状态
   if(S.st==="todo" && markOf(j.id)!=="todo") return false;
   if(S.st==="done" && markOf(j.id)!=="done") return false;
+  if(S.st==="done" && S.stage && S.stage!=="all"){
+    const st = stageOf(j.id);
+    if(S.stage==="done"){ if(st) return false; } // 已投递但未进任何环节
+    else { if(!st || st.k!==S.stage) return false; }
+  }
   if(S.st==="none" && markOf(j.id)!=="") return false;
   return true;
 }
@@ -533,41 +727,162 @@ function card(j){
     <button class="creq" type="button" aria-expanded="false" onclick="this.classList.toggle('open');this.setAttribute('aria-expanded',this.classList.contains('open'))">${E.req}</button>
     ${dlbar(j)}
     <div class="cfoot">
-      <span class="src">${publishedLabel} · 参考来源：${E.src?(E.src===E.url?"同网申入口（官方页面）":`<a href="${E.src}" target="_blank" rel="noopener">打开来源页面</a>`):"未记录来源链接"} · 抽取 ${E.ext}</span>
       <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
         <span class="markbtns">
           <span class="markbtn todo${markOf(j.id)==="todo"?" on":""}" data-id="${j.id}" data-act="todo" role="button" tabindex="0" title="加入我的待投清单（回车/空格触发）">待投</span>
           <span class="markbtn done${markOf(j.id)==="done"?" on":""}" data-id="${j.id}" data-act="done" role="button" tabindex="0" title="标记为已投递（回车/空格触发）">已投递</span>
-        </span>${markOf(j.id)==="done"?'<span class="donemark">已投递</span>':""}
+        </span>
         ${j.ok && E.url?`<a class="go" href="${E.url}" target="_blank" rel="noopener">直达官网网申 →</a>`:"<span class=\"go-disabled\" title=\"该投递链接未通过最近一次可达性检查；请通过来源页或企业招聘官网查找\">投递入口待复核</span>"}
       </span>
-    </div>${E.chk?`<details class="check-note"><summary>链接与来源复核：${E.chk} · ${j.ok?"入口可达":"入口暂不可达"}（不代表岗位在招）</summary><div class="check-body">${E.note||"未记录原因"}</div></details>`:""}</div>`;
+      ${markOf(j.id)==="done"?(()=>{ const st = stageOf(j.id); const offer = st && st.k==="offer"; let label, tip = "投递日期 " + markAppliedDate(j.id);
+  if(offer){ label = "已获Offer"; }
+  else if(st){
+    const u = st.evt ? daysUntil(st.evt.slice(0,10)) : -1;
+    if(u > 0 && !(st.k === "test" && st.date)){
+      label = st.n + " " + fmtEvt(st.evt) + " · 还有" + u + "天";
+      tip += "，" + st.n + "时间 " + fmtEvt(st.evt);
+    } else {
+      const w = st.date ? daysSince(st.date) : (st.evt ? Math.max(0, -u) : 0);
+      label = "已" + st.n + " · 等待回复" + w + "天";
+      tip += (st.date ? "，完成" + st.n + " " + st.date : "") + (st.evt ? "，" + st.n + "时间 " + fmtEvt(st.evt) : "");
+    }
+  }
+  else { label = "已投递 · 等待回复" + daysSince(markAppliedDate(j.id)) + "天（点击修改投递日期）"; }
+  return `<div class="markrow"><span class="donemark" data-id="${j.id}" data-edit="date" role="button" tabindex="0" title="${tip}">${label}</span><span class="stagebtns">` + STAGES.map(s=>`<span class="stagebtn${st && st.k===s.k?" on":""}" data-id="${j.id}" data-stage="${s.k}" role="button" tabindex="0" title="标记${s.n}（可输入日期${["written","interview1","interview2"].includes(s.k)?"与约定时间":""}）">${s.n}</span>`).join("") + `</span><span class="mkback" data-id="${j.id}" role="button" tabindex="0" title="撤销当前环节标记，回到已投递状态">↩ 回退</span></div>`; })():""}
+    </div></div>`;
 }
 
-function bars(el, kv, unit){
+function bars(el, kv, unit, foldN){
   const max = Math.max(...kv.map(x=>x[1]), 1);
-  el.innerHTML = kv.map(([k,v])=>`<div class="brow"><span title="${esc(k)}">${esc(k)}</span>
+  const row = ([k,v])=>`<div class="brow"><span title="${esc(k)}">${esc(k)}</span>
     <div class="bbar-bg"><div class="bbar" style="width:${v/max*100}%"></div></div>
-    <span>${v}${unit||""}</span></div>`).join("");
+    <span>${v}${unit||""}</span></div>`;
+  const n = foldN || 8;
+  if(kv.length <= n){ el.innerHTML = kv.map(row).join(""); return; }
+  el.dataset.folded = "1";
+  el.innerHTML = kv.slice(0, n).map(row).join("") +
+    `<div class="barfold" role="button" tabindex="0">展开全部 ${kv.length} 项 ▾</div>`;
+  el.addEventListener("click", function onFold(e){
+    if(!e.target.classList.contains("barfold")) return;
+    if(el.dataset.locked === "1") return;
+    el.dataset.locked = "1";
+    const folded = el.dataset.folded === "1";
+    el.dataset.folded = folded ? "0" : "1";
+    el.innerHTML = folded
+      ? kv.map(row).join("") + `<div class="barfold" role="button" tabindex="0">收起 ▴</div>`
+      : kv.slice(0, n).map(row).join("") + `<div class="barfold" role="button" tabindex="0">展开全部 ${kv.length} 项 ▾</div>`;
+    setTimeout(()=>{ el.dataset.locked = "0"; }, 50);
+  });
 }
 
 document.getElementById("list").addEventListener("click", e=>{
   const btn = e.target.closest(".markbtn");
   if(btn){ toggleMark(btn.dataset.id, btn.dataset.act); e.stopPropagation(); }
+  const sb = e.target.closest(".stagebtn");
+  if(sb){ toggleStageInline(sb); e.stopPropagation(); }
+  const dm = e.target.closest(".donemark");
+  if(dm){ toggleAppliedInline(dm); e.stopPropagation(); }
+  const bk = e.target.closest(".mkback");
+  if(bk){ const id = bk.dataset.id; const v = normMark(MARKS[id]);
+    if(v){ delete v.stage; delete v.stageAt; delete v.evt; MARKS[id] = v; saveMarks(); render(); }
+    e.stopPropagation(); }
+  const ok = e.target.closest(".siOk");
+  if(ok){ const f = ok.closest(".stginline"); const card = ok.closest(".card");
+    const id = card.querySelector(".markbtn.done").dataset.id;
+    const atEl = f.querySelector(".siAt");
+    const at = atEl ? (atEl.value || "") : "";
+    if(f.dataset.for === "applied"){
+      setAppliedDate(id, at || todayStr());
+      const sel = f.querySelector(".siStage");
+      const k = sel ? sel.value : "";
+      if(k){
+        const evtEl = f.querySelector(".siEvt");
+        const at2 = f.querySelector(".siAt2");
+        setStage(id, k, at2 ? at2.value : "", evtEl ? evtEl.value : "");
+      }
+    }
+    else { const evtEl = f.querySelector(".siEvt"); setStage(id, f.dataset.key, at, evtEl ? evtEl.value : ""); }
+    removeInline(card); e.stopPropagation(); }
+  const ccl = e.target.closest(".siCancel");
+  if(ccl){ removeInline(ccl.closest(".card")); render(); e.stopPropagation(); }
+  const clr = e.target.closest(".siClear");
+  if(clr){ const f = clr.closest(".stginline"); const card = clr.closest(".card");
+    const v = normMark(MARKS[card.querySelector(".markbtn.done").dataset.id]);
+    if(v){ delete v.stage; delete v.stageAt; delete v.evt; MARKS[card.querySelector(".markbtn.done").dataset.id] = v; saveMarks(); render(); }
+    e.stopPropagation(); }
 });
 document.getElementById("list").addEventListener("keydown", e=>{ // 无障碍：回车/空格触发标记
   if(e.key!=="Enter" && e.key!==" ") return;
   const btn = e.target.closest && e.target.closest(".markbtn");
   if(btn){ e.preventDefault(); toggleMark(btn.dataset.id, btn.dataset.act); }
+  const sb2 = e.target.closest(".stagebtn");
+  if(sb2){ e.preventDefault(); toggleStageInline(sb2); }
+  const dm2 = e.target.closest(".donemark");
+  if(dm2){ e.preventDefault(); toggleAppliedInline(dm2); }
+  const bk2 = e.target.closest(".mkback");
+  if(bk2){ e.preventDefault(); bk2.click(); }
 });
 
+const PAGESIZE = 30;
 function render(){
+  // 筛选指纹：任何筛选变化自动回到第 1 页
+  const fp = JSON.stringify([S.kw,S.prov,S.city,[...S.tags],[...S.types],S.cats? [...S.cats]:[],S.dl,S.st,S.stage]);
+  if(fp !== S._fp){ S._fp = fp; S.page = 1; }
   // 我的投递进度统计
   const nTodo = JOBS.filter(j=>markOf(j.id)==="todo").length;
   const nDone = JOBS.filter(j=>markOf(j.id)==="done").length;
+  const stCount = STAGES.map(s => s.n + " " + JOBS.filter(j=>{ const st = stageOf(j.id); return st && st.k===s.k; }).length + " 条").join(" · ");
   const ms = document.getElementById("myStat");
   ms.innerHTML = "我的投递：待投 <b class=\"todo-n\">" + nTodo + "</b> · 已投 <b class=\"done-n\">" + nDone + "</b> 条岗位";
+  const elS = document.getElementById("myStage");
+  if(elS) elS.textContent = nDone > 0 ? stCount : "";
+  // 独立面板：近期日程（未完成约定）+ 等待回复（已过约定/已完成的环节）
+  const tp = document.getElementById("topPanels");
+  const ab = document.getElementById("agendaBox");
+  const wb = document.getElementById("waitBox");
+  if(tp && ab && wb){
+    const ag = JOBS.map(j=>({j, st: stageOf(j.id)})).filter(x=>x.st && x.st.evt && !x.st.date)
+      .map(x=>({j:x.j, st:x.st, du: daysUntil(x.st.evt.slice(0,10))})).filter(x=>x.du >= 0)
+      .concat(JOBS.filter(j=>markOf(j.id)==="todo" && j.dl && daysUntil(j.dl) >= 0).map(j=>({j, st:null, du: daysUntil(j.dl)})))
+      .sort((a,b)=>a.du-b.du);
+    const tcls = d => d <= 7 ? "tday-red" : (d <= 30 ? "tday-orange" : "tday-green");
+    ab.innerHTML = ag.length ? ag.map(x=>{
+      const day = x.du === 0 ? `<b class="tday-red">就是今天</b>` : `<b class="${tcls(x.du)}">剩余${x.du}天</b>`;
+      return x.st
+        ? `<span class="tco">${x.j.company}</span> · ${x.st.n} <span class="ttime">${fmtEvt(x.st.evt)}</span> ${day}`
+        : `<span class="tco">${x.j.company}</span> · 待投 截止 <span class="ttime">${x.j.dl}</span> ${day}`;
+    }).join("<br>") : "暂无待完成的约定事件";
+    const wq = JOBS.map(j=>({j, st: stageOf(j.id)})).filter(x=>{
+      if(markOf(x.j.id) !== "done") return false; // 仅已投递岗位
+      if(x.st && x.st.k === "offer") return false; // Offer 终态不再等待
+      const u = x.st && x.st.evt ? daysUntil(x.st.evt.slice(0,10)) : -1;
+      if(u > 0 && !(x.st && x.st.k === "test" && x.st.date)) return false; // 未来约定（测评未完成）不算等待
+      return true; // 已投未进环节、无约定、已过约定或测评已完成 = 等待回复中
+    }).map(x=>{
+      const w = x.st && x.st.date ? daysSince(x.st.date) : (x.st && x.st.evt ? Math.max(0, -daysUntil(x.st.evt.slice(0,10))) : daysSince(markAppliedDate(x.j.id)));
+      return {j: x.j, st: x.st, w};
+    }).sort((a,b)=>b.w-a.w);
+    wb.innerHTML = wq.length ? wq.map(x=>`<span class="tco">${x.j.company}</span> · ${x.st ? "已"+x.st.n : "已投递"} · 等待回复<b style="color:#8a6d3f;font-weight:700">${x.w}天</b>`).join("<br>") : "暂无等待回复的投递";
+    tp.classList.toggle("show", ag.length > 0 || wq.length > 0);
+    // 我的投递视图：按环节分组的企业清单
+    const mb = document.getElementById("marksBox");
+    if(mb){
+      const groups = [
+        {k:"待投", ns: JOBS.filter(j=>markOf(j.id)==="todo")},
+        {k:"已投递", ns: JOBS.filter(j=>markOf(j.id)==="done" && !stageOf(j.id))},
+        {k:"测评", ns: JOBS.filter(j=>{ const s = stageOf(j.id); return s && s.k==="test"; })},
+        {k:"笔试", ns: JOBS.filter(j=>{ const s = stageOf(j.id); return s && s.k==="written"; })},
+        {k:"初面", ns: JOBS.filter(j=>{ const s = stageOf(j.id); return s && s.k==="interview1"; })},
+        {k:"终面", ns: JOBS.filter(j=>{ const s = stageOf(j.id); return s && s.k==="interview2"; })},
+        {k:"Offer", ns: JOBS.filter(j=>{ const s = stageOf(j.id); return s && s.k==="offer"; })},
+      ];
+      mb.innerHTML = groups.map(g=>`<div class="statbox"><h3>${g.k}（${g.ns.length} 家）</h3><div class="tpline">${g.ns.length ? g.ns.map(j=>`<span class="mco">${j.company}</span>`).join(" · ") : "暂无"}</div></div>`).join("");
+    }
+  }
   const list = JOBS.filter(match).sort((a,b)=> urgency(a)-urgency(b) || (a.dl||"9999").localeCompare(b.dl||"9999"));
+  const totalPages = Math.max(1, Math.ceil(list.length / PAGESIZE));
+  if(S.page > totalPages) S.page = totalPages;
+  const pageList = list.slice((S.page-1)*PAGESIZE, S.page*PAGESIZE);
   const rc = document.getElementById("rc");
   if(list.length){
     if(S.prov!=="全部" && S.prov!=="全国" && S.city!=="全部"){
@@ -578,13 +893,72 @@ function render(){
     }
   } else rc.textContent = "";
   document.getElementById("list").innerHTML = list.length
-    ? list.map(card).join("")
+    ? pageList.map(card).join("")
     : `<div class="empty"><span class="big"></span>没有找到符合条件的岗位<br>试试放宽筛选：省份选「全部」、清空搜索关键词、取消类型或职能多选，或把截止时间切回「全部」。<br>
 「多地/全国」批次覆盖所有城市：选任何城市都会显示（银行的全国性招聘即属此类）。若选了具体城市仍无结果，说明该城本地暂无在挂岗位。</div>`;
+  // 分页条
+  const pager = document.getElementById("pager");
+  if(pager){
+    if(totalPages > 1){
+      const win = [];
+      const from = Math.max(1, S.page-2), to = Math.min(totalPages, S.page+2);
+      for(let i=from;i<=to;i++) win.push(i);
+      let h = `<span class="pgbtn${S.page===1?" dis":""}" data-pg="${S.page-1}">上一页</span>`;
+      if(from>1){ h += `<span class="pgbtn" data-pg="1">1</span>`; if(from>2) h += `<span class="pginfo">…</span>`; }
+      win.forEach(i=>{ h += `<span class="pgbtn${i===S.page?" on":""}" data-pg="${i}">${i}</span>`; });
+      if(to<totalPages){ if(to<totalPages-1) h += `<span class="pginfo">…</span>`; h += `<span class="pgbtn" data-pg="${totalPages}">${totalPages}</span>`; }
+      h += `<span class="pgbtn${S.page===totalPages?" dis":""}" data-pg="${S.page+1}">下一页</span>`;
+      h += `<span class="pginfo">第 ${S.page}/${totalPages} 页 · 每页 ${PAGESIZE} 条 · 共 ${list.length} 条</span>`;
+      h += `<span class="pgjump">跳至<input type="number" id="pgInput" min="1" max="${totalPages}" value="${S.page}" aria-label="输入页码跳转">页</span>`;
+      pager.innerHTML = h;
+    } else pager.innerHTML = list.length ? `<span class="pginfo">共 ${list.length} 条（单页展示）</span>` : "";
+  }
 }
 
+document.addEventListener("click", e=>{
+  const b = e.target.closest(".pgbtn");
+  if(b && b.dataset.pg !== undefined && !b.classList.contains("dis")){ const n = parseInt(b.dataset.pg,10); if(!isNaN(n)){ S.page = n; render(); window.scrollTo({top:0, behavior:"smooth"}); } }
+});
+document.addEventListener("keydown", e=>{
+  if(e.key === "Enter" && e.target && e.target.id === "pgInput"){
+    const totalPages = parseInt(e.target.max, 10) || 1;
+    const n = parseInt(e.target.value, 10);
+    if(!isNaN(n) && n >= 1 && n <= totalPages && n !== S.page){
+      S.page = n; render(); window.scrollTo({top:0, behavior:"smooth"});
+    } else if(!isNaN(n) && (n < 1 || n > totalPages)){
+      e.target.value = S.page;
+    }
+    e.target.blur();
+  }
+});
+document.getElementById("tabAgenda").onclick = ()=>{
+  document.body.classList.remove("view-marks");
+  document.body.classList.add("view-agenda");
+  document.getElementById("tabAgenda").classList.add("on");
+  document.getElementById("tabJobs").classList.remove("on");
+  render();
+  window.scrollTo({top:0});
+};
+document.getElementById("tabMarks").onclick = ()=>{
+  document.body.classList.remove("view-agenda");
+  document.body.classList.add("view-marks");
+  document.getElementById("tabMarks").classList.add("on");
+  document.getElementById("tabJobs").classList.remove("on");
+  document.getElementById("tabAgenda").classList.remove("on");
+  render();
+  window.scrollTo({top:0});
+};
+document.getElementById("tabJobs").onclick = ()=>{
+  document.body.classList.remove("view-agenda");
+  document.body.classList.remove("view-marks");
+  document.getElementById("tabJobs").classList.add("on");
+  document.getElementById("tabAgenda").classList.remove("on");
+  document.getElementById("tabMarks").classList.remove("on");
+  render();
+  window.scrollTo({top:0});
+};
 initUI();
-bars(document.getElementById("stTag"), ALL_TAGS.map(t=>[t, JOBS.filter(j=>j.tags.includes(t)).length]));
+bars(document.getElementById("stTag"), ALL_TAGS.map(t=>[t, JOBS.filter(j=>j.tags.includes(t)).length]).sort((a,b)=>b[1]-a[1]));
 // 省份分布口径：按岗位数计，全国批次单列「全国」一行（不拆 31 省重复计数）；多地为附加维度不单独计数
 const provCount = () => {
   const m = new Map();

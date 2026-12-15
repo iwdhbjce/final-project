@@ -55,13 +55,15 @@ for r in rows:
         "chk": r["last_check"] if "last_check" in r.keys() else "",
         "ok": 1 if r["link_valid"] == 1 else 0,
         "note": r["check_note"] if "check_note" in r.keys() else ""})
+LATEST_REVIEW = con.execute("select max(last_check) from jobs where last_check is not null").fetchone()[0] or "2026-12-07"
 con.close()
 
-SNAP_CANDIDATE = next((r["ext"] for r in data if r["ext"]), "2026-12-07")
+SNAP_CANDIDATE = max((r["ext"] for r in data if r["ext"]), default="2026-12-07")
 SNAP = SNAP_CANDIDATE if re.fullmatch(r"\d{4}-\d{2}-\d{2}", SNAP_CANDIDATE or "") else "2026-12-07"
 tpl = TEMPLATE_PATH.read_text(encoding="utf-8")
 html = tpl.replace("__JOBS_JSON__", json_for_script(data))
 html = html.replace("__SNAPSHOT__", SNAP)
+html = html.replace("__REVIEW__", LATEST_REVIEW)
 
 # 省份→该省全部地级市（完整行政区划对照，让全国性岗位可按任意城市筛选；
 # 城市旁的本地岗位条数由前端从 JOBS 实时统计。直辖市不设城市层）
