@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-经管实习直投雷达 —— 展示端（Streamlit）
+经管求职直投雷达 —— 展示端（Streamlit）
 依据《界面设计说明书_V1.0》实现：快照横幅 / 摘要指标条 / 省份-城市两级筛选 /
 职能大类多选 / 截止筛选与排序 / 岗位卡片 / 职能与省份分布统计图
 运行：streamlit run app.py
@@ -18,7 +18,7 @@ from taxonomy import FUNC_TAXONOMY
 from safe_markup import escape_html, is_web_url
 from date_utils import deadline_sort_group, parse_iso_date, publication_date_label
 
-st.set_page_config(page_title="经管实习直投雷达", page_icon="📡", layout="wide")
+st.set_page_config(page_title="经管求职直投雷达", page_icon="📡", layout="wide")
 
 DB = Path(__file__).resolve().parent / "jobs.db"
 TODAY = dt.date.today()
@@ -73,7 +73,7 @@ st.markdown(
     f'<div style="background:#F3F4F6;padding:6px 14px;border-radius:6px;'
     f'color:#374151;font-size:13.5px">{banner}</div>', unsafe_allow_html=True)
 
-st.title("经管实习直投雷达")
+st.title("经管求职直投雷达")
 company_count = df_all["company"].nunique()
 category_count = df_all["company_category"].nunique()
 st.caption(f"{company_count} 家企业 · {category_count} 大类别岗位记录（含实习与校招）· 一站式筛选与官网投递")
@@ -344,4 +344,4 @@ with st.expander("📊 统计（随当前筛选联动）", expanded=False):
         st.caption("当前筛选无数据")
 
 # 页脚
-st.caption("经管实习直投雷达 · 岗位状态和截止日期可能变化，请投递前以企业官网为准。")
+st.caption("经管求职直投雷达 · 岗位状态和截止日期可能变化，请投递前以企业官网为准。")

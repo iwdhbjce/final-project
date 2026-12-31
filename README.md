@@ -1,4 +1,4 @@
-# 经管实习直投雷达 EconIntern Radar
+# 经管求职直投雷达 EconCareer Radar
 
 > 🚀 **线上版（每日自动更新）**：https://iwdhbjce.github.io/final-project/  
 > 本地 index.html 为交付快照（离线可开）；线上版每天 UTC 23:00（北京时间早 7 点）由 GitHub Actions 自动复核全部链接并重新部署。
