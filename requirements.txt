@@ -1,3 +1,2 @@
-pandas>=2.0
-plotly>=5.18
-streamlit>=1.50
+requests
+playwright  # 每日挖掘用（浏览器渲染），由 mine_daily.py 调用
