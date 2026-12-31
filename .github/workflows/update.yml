@@ -16,6 +16,7 @@ concurrency:
 jobs:
   refresh-and-deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 50
     steps:
       - name: 取出代码
         uses: actions/checkout@v4
@@ -25,12 +26,34 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: 安装依赖和 Chromium
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m playwright install chromium --with-deps
+
       - name: 复核全部岗位链接并重建网页
         run: |
           python refresh.py
           # 复核会更新 jobs.db 并重建 index.html；探不到的站点标「暂不可达」，不删数据
 
+      - name: 每日岗位清单挖掘（失败时保留链接复核结果）
+        id: mine
+        continue-on-error: true
+        run: python mine_daily.py
+
+      - name: 记录挖掘结果
+        if: always()
+        run: |
+          if [ "${{ steps.mine.outcome }}" = "success" ]; then
+            echo "岗位挖掘完成。" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "岗位挖掘未完成；继续提交并发布链接复核结果。" >> "$GITHUB_STEP_SUMMARY"
+            python build_html.py
+          fi
+
       - name: 复核结果提交回主分支（保留每日历史）
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
